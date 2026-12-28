@@ -6,6 +6,10 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 from selenium.common.exceptions import NoSuchElementException
 from tqdm import tqdm  # Import tqdm for progress bar
+try:
+    from .faq_extraction import find_content_element
+except ImportError:
+    from faq_extraction import find_content_element
 
 # Setup WebDriver options
 options = Options()
@@ -84,7 +88,7 @@ try:
 
         # Step 4: Extract text from the specific div with class="tab-content-layer current"
         try:
-            content_element = driver.find_element(By.CLASS_NAME, "tab-content-layer.current")
+            content_element = find_content_element(driver)
             content_text = content_element.text
         except NoSuchElementException:
             content_text = "⚠️ No content found in 'tab-content-layer current'."
